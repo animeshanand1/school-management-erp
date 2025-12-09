@@ -1,0 +1,67 @@
+/* App.css cleared for Bootstrap layout */
+
+@media print {
+  /* Hide everything initially */
+  body {
+    visibility: hidden;
+  }
+
+  /* Make printable area visible */
+  #printable-area {
+    visibility: visible;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background-color: white;
+    z-index: 9999;
+  }
+
+  /* Ensure children are visible */
+  #printable-area * {
+    visibility: visible;
+  }
+
+  /* Force layout adjustments for print */
+  #printable-area .row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #printable-area .col-md-6 {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+  }
+
+  #printable-area .col-4 {
+    width: 33.33% !important;
+    flex: 0 0 33.33% !important;
+  }
+
+  /* Ensure colors and graphics print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Remove shadows and borders that might look bad or take space */
+  #printable-area .shadow-sm {
+    box-shadow: none !important;
+  }
+
+  /* Ensure text colors are dark enough */
+  #printable-area .text-muted {
+    color: #6c757d !important;
+  }
+  
+  #printable-area .text-primary {
+    color: #0d6efd !important;
+  }
+
+  #printable-area .text-success {
+    color: #198754 !important;
+  }
+}
